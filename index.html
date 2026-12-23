@@ -100,7 +100,7 @@ canvas{touch-action:none;border-radius:14px;display:block;width:100%;height:auto
 
 <script>
 /* ================= 공통 ================= */
-const S={fails:0,id:'',name:'',color:'#3b5bdb',t0:0,t1:null,done:0,iv:[],to:[],raf:0,tmr:null,undo:[]};
+const S={coin:0,fpass:0,fails:0,id:'',name:'',color:'#3b5bdb',t0:0,t1:null,done:0,iv:[],to:[],raf:0,tmr:null,undo:[]};
 const $=s=>document.querySelector(s);
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -116,7 +116,7 @@ function startTimer(sec,onOut){
   draw();
   S.tmr=setInterval(()=>{left--;if(left<=0){stopTimer();onOut()}else draw()},1000);
 }
-const ICONS=['🌺','🍪','🪢','⚪','🪟','🦑'];
+const ICONS=['🌺','🍪','🪢','⚪','🦶','🪟','🦑'];
 function setProg(){
   $('#prog').innerHTML=ICONS.map((ic,i)=>`<span class="${i<S.done?'done':i===S.done?'now':''}">${ic}</span>`).join('');
 }
@@ -260,7 +260,13 @@ const Music=(()=>{
 /* 통과 / 탈락 */
 function passScreen(title,line,next,btn='다음 게임으로'){
   sfx('win');Music.set('win');window.__next=next;
-  show(`<div class="big">🎉</div><h2 class="grn" style="text-align:center">${title}</h2><div class="story">${line}</div><button class="btn alt wide" onclick="__next()">${btn}</button>`);
+  let bonus='';
+  if(S.done>=1&&S.done<=5){
+    if(S.fails===S.fpass){S.coin++;bonus=`<div class="story" style="border-left-color:#ffd36b">🪙 <b>노페널티 클리어!</b> 행운 코인 +1 (모은 코인 <b>${S.coin}</b>개)<br><span class="small">코인은 징검다리·마지막 대결에서 🔦 손전등, ❤️ 목숨, 🛡 방어막으로 바뀝니다.</span></div>`}
+    else bonus=`<p class="small" style="text-align:center">🪙 탈락 없이 클리어하면 행운 코인을 얻어요. (모은 코인 ${S.coin}개)</p>`;
+    S.fpass=S.fails;
+  }
+  show(`<div class="big">🎉</div><h2 class="grn" style="text-align:center">${title}</h2><div class="story">${line}</div>${bonus}<button class="btn alt wide" onclick="__next()">${btn}</button>`);
 }
 function failScreen(title,line,retry,why=''){
   sfx('bad');Music.set('menu');S.fails++;window.__retry=retry;
@@ -396,10 +402,10 @@ function intro(){
    <text x="180" y="150" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">소인수분해 서바이벌</text>
    <text x="180" y="176" text-anchor="middle" fill="#ffd36b" font-size="13">2³ × 3² = 72</text>
    <rect x="20" y="186" width="320" height="24" rx="12" fill="rgba(0,0,0,.35)"/>
-   <text x="180" y="203" text-anchor="middle" fill="#fff" font-size="12">6개의 게임을 통과하라</text>
+   <text x="180" y="203" text-anchor="middle" fill="#fff" font-size="12">7개의 게임을 통과하라</text>
   </svg>
   <h2 style="text-align:center;margin-top:12px">수학 서바이벌<br>'소인수분해'</h2>
-  <div class="story">오늘은 수학 서바이벌이다. 6개의 게임을 모두 통과하면 우승! 수학 실력으로 살아남아라.</div>
+  <div class="story">오늘은 수학 서바이벌이다. 7개의 게임을 모두 통과하면 우승! 수학 실력으로 살아남아라.</div>
   <ul class="small" style="margin:6px 0;padding-left:18px"><li>게임마다 실제로 직접 플레이합니다 (탭·터치·드래그).</li><li>탈락해도 같은 게임에 다시 도전할 수 있습니다.</li><li>종이와 연필을 준비하세요. 계산기는 금지!</li></ul>
   <button class="btn wide" onclick="contract()">게임 참가하기</button>`);
 }
@@ -410,9 +416,9 @@ function contract(){
   <svg viewBox="0 0 320 150" style="width:100%;display:block">
    <g transform="rotate(-4 160 75)"><rect x="40" y="15" width="240" height="120" rx="8" fill="#fbf4e4" stroke="#caa" stroke-width="2"/>
    <polygon points="100,53 119,64 119,86 100,97 81,86 81,64" fill="none" stroke="#ed1b76" stroke-width="6" stroke-linejoin="round"/><polygon points="160,50 168,69 189,71 173,84 178,105 160,94 142,105 147,84 131,71 152,69" fill="none" stroke="#ed1b76" stroke-width="6" stroke-linejoin="round"/><polygon points="222,51 244,75 222,99 200,75" fill="none" stroke="#ed1b76" stroke-width="6" stroke-linejoin="round"/>
-   <text x="160" y="125" text-anchor="middle" font-size="11" fill="#555">소인수분해 6단계 게임 초대장</text></g></svg>
+   <text x="160" y="125" text-anchor="middle" font-size="11" fill="#555">소인수분해 7단계 게임 초대장</text></g></svg>
   <h3>계약조건</h3>
-  <p style="font-size:14px;margin:4px 0">1항. 6단계 게임을 모두 통과한 사람에게는 우승 인증서가 주어진다.<br>2항. 탈락해도 같은 게임에 다시 도전할 수 있다.<br>3항. 모든 문제는 스스로 푼다. (계산기·검색 금지!)</p>
+  <p style="font-size:14px;margin:4px 0">1항. 7단계 게임을 모두 통과한 사람에게는 우승 인증서가 주어진다.<br>2항. 탈락해도 같은 게임에 다시 도전할 수 있다.<br>3항. 모든 문제는 스스로 푼다. (계산기·검색 금지!)</p>
   <p class="say">"자, 준비됐나요? 수학 실력으로 끝까지 살아남아 봅시다!"</p>
   <button class="btn wide" onclick="card()">참가한다</button>`);
 }
@@ -433,7 +439,7 @@ function cardOk(){
   const id=$('#sid').value.trim(),nm=$('#sname').value.trim();
   if(!/^\d{4}$/.test(id)){$('#err').textContent='학번은 숫자 4자리로 입력하세요.';return}
   if(!nm){$('#err').textContent='이름을 입력하세요.';return}
-  S.id=id;S.name=nm;S.t0=Date.now();S.fails=0;sfx('click');pw();
+  S.id=id;S.name=nm;S.t0=Date.now();S.fails=0;S.coin=0;S.fpass=0;sfx('click');pw();
 }
 function pw(){
   show(`<h2>( ) 꽃이 피었습니다.</h2>
@@ -458,19 +464,19 @@ function g1Intro(){
   <ul style="font-size:14px;padding-left:18px">
    <li>인형이 노래하는 동안 <b>문제를 풀어</b> 앞으로 달려가세요. 정답 하나에 한 걸음!</li>
    <li>노래가 끝나고 인형이 <b class="red">돌아보면(빨간불)</b> 절대 누르면 안 됩니다. 누르면 <b>출발선으로 되돌아갑니다.</b></li>
-   <li>오답이면 한 걸음 뒤로 밀립니다. <b>12걸음</b>을 가면 통과!</li></ul>
+   <li>오답이면 한 걸음 뒤로 밀립니다. <b>20걸음</b>을 가면 통과!</li></ul>
   <button class="btn wide" onclick="__go()">게임 시작</button>`);
 }
 function g1(){
   const st={step:0,phase:'green',q:null,busy:false};
-  const X=s=>38+s*(238/12);
-  show(`<div class="hud"><b>① 무궁화 꽃이 피었습니다</b><span id="stp">0 / 12 걸음</span></div>
+  const X=s=>38+s*(238/20);
+  show(`<div class="hud"><b>① 무궁화 꽃이 피었습니다</b><span id="stp">0 / 20 걸음</span></div>
   <div class="scene" id="sc"><svg viewBox="0 0 360 200">
    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b48b"/><stop offset="1" stop-color="#fde8c0"/></linearGradient></defs>
    <rect width="360" height="200" fill="url(#sk)"/><circle cx="70" cy="48" r="24" fill="#fff3c4" opacity=".9"/>
    <path d="M0,130 Q80,95 170,125 T360,118 V200 H0Z" fill="#e7be86"/>
    <rect y="140" width="360" height="60" fill="#dba96a"/>
-   ${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<line x1="${X(i)}" y1="146" x2="${X(i)}" y2="196" stroke="#b98448" stroke-width="1" stroke-dasharray="3 3"/>`).join('')}
+   ${Array.from({length:21},(_,i)=>i).map(i=>`<line x1="${X(i)}" y1="146" x2="${X(i)}" y2="196" stroke="#b98448" stroke-width="1" stroke-dasharray="3 3"/>`).join('')}
    <rect x="296" y="140" width="6" height="60" fill="#fff"/><rect x="296" y="140" width="6" height="10" fill="#222"/><rect x="296" y="160" width="6" height="10" fill="#222"/><rect x="296" y="180" width="6" height="10" fill="#222"/>
    <rect x="338" y="62" width="14" height="86" fill="#6b4226"/><circle cx="345" cy="55" r="32" fill="#4f8a3c"/><circle cx="326" cy="70" r="20" fill="#5aa046"/>
    <g transform="translate(318,148)">
@@ -486,7 +492,7 @@ function g1(){
   <div class="song" id="song">…</div>
   <div class="qbox" id="qb"></div>`,false);
   const runner=$('#runner');
-  const move=()=>{runner.setAttribute('transform',`translate(${X(st.step)},${176-st.step*0})`);$('#stp').textContent=st.step+' / 12 걸음'};
+  const move=()=>{runner.setAttribute('transform',`translate(${X(st.step)},${176-st.step*0})`);$('#stp').textContent=st.step+' / 20 걸음'};
   const nextQ=()=>{st.q=qGen();$('#qb').innerHTML=qHtml(st.q,'g1ans')};
   const lock=on=>{const c=$('#choices');if(c)c.classList.toggle('locked',on)};
   const green=()=>{
@@ -514,7 +520,7 @@ function g1(){
     }
     if(i===st.q.ok){
       st.step++;sfx('ok');move();
-      if(st.step>=12){S.done=1;passScreen('아슬아슬하게 통과! 추카추카','(휴~ 통과했다. 탈락하는 줄 알았네)',g2Intro);return}
+      if(st.step>=20){S.done=1;passScreen('아슬아슬하게 통과! 추카추카','(휴~ 통과했다. 탈락하는 줄 알았네)',g2Intro);return}
     }else{st.step=Math.max(0,st.step-1);sfx('bad');move()}
     nextQ();lock(st.phase==='red');
   };
@@ -543,7 +549,7 @@ function g2(){Music.set('tense');
    {n:72,opts:['2³×3²','2²×3³','2³×3','2×3²×4'],ok:'2³×3²',
     nodes:[[160,60,'72'],[95,125,'8'],[225,125,'9'],[60,195,'2',1],[130,195,'4'],[190,195,'3',1],[260,195,'3',1],[105,260,'2',1],[155,260,'2',1]],edges:[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[4,7],[4,8]]}
   ];
-  let ri=0;
+  let ri=0,bq=0;const BQ=3;
   const outT=()=>failScreen('탈락!','시간이 끝나 달고나가 굳어버렸다.',g2Intro,'시간 초과');
   const needle=()=>{
     const r=R[ri];
@@ -555,9 +561,9 @@ function g2(){Music.set('tense');
   };
   const bonus=()=>{
     const q=qGen();
-    show(`<div class="hud"><b>② 달고나 ${ri+1}/${R.length}</b><span>바늘 점검</span></div><div class="story">바늘 끝이 잘 갈렸는지 점검하는 문제! 맞혀야 달고나를 긁을 수 있다.</div><div class="qbox">${qHtml(q,'g2b')}</div>`);
+    show(`<div class="hud"><b>② 달고나 ${ri+1}/${R.length}</b><span>바늘 점검 ${bq+1}/${BQ}</span></div><div class="story">바늘 끝이 잘 갈렸는지 점검하는 문제! 맞혀야 달고나를 긁을 수 있다.</div><div class="qbox">${qHtml(q,'g2b')}</div>`);
     startTimer(200,()=>failScreen('탈락!','시간이 끝나 달고나가 굳어버렸다.',g2Intro,'시간 초과'));
-    window.g2b=i=>{if(i===q.ok){sfx('ok');carve()}else{sfx('bad');bonus()}};
+    window.g2b=i=>{if(i===q.ok){sfx('ok');if(++bq<BQ)bonus();else{bq=0;carve()}}else{sfx('bad');bonus()}};
   };
   window.g2n=i=>{
     if(R[ri].opts[i]===R[ri].ok){sfx('ok');bonus()}
@@ -625,19 +631,19 @@ function g3Intro(){
    <li><b>당겨! 버튼을 연타</b>하면 조금씩 끌려옵니다.</li>
    <li>하지만 상대팀 힘이 더 세서 연타만으로는 밀립니다. <b>문제를 맞히면 크게 끌어올 수 있어요!</b></li>
    <li>오답이면 밧줄을 놓쳐 상대에게 밀립니다.</li>
-   <li>깃발이 <b>우리 쪽 절벽 끝</b>에 닿으면 라운드 승리! 모두 <b>3라운드</b>를 이겨야 하고, 갈수록 상대가 세집니다. 반대로 끌려가면 추락!</li></ul>
+   <li>깃발이 <b>우리 쪽 절벽 끝</b>에 닿으면 라운드 승리! 모두 <b>4라운드</b>를 이겨야 하고, 갈수록 상대가 세집니다. 반대로 끌려가면 추락!</li></ul>
   <button class="btn wide" onclick="__go()">게임 시작</button>`);
 }
 function g3(){Music.set('drive');
   const st={p:0,q:null,t:0,over:false,round:0,lock:0};
-  const BASE=[0.085,0.095,0.105];
+  const BASE=[0.085,0.092,0.099,0.106];
   const team=(x0,col,sym,dir)=>[0,1,2,3].map(i=>{
     const x=x0+i*dir*20;
     return `<g transform="translate(${x},128) rotate(${-dir*-12})"><circle cx="0" cy="-34" r="6.5" fill="${col}"/><line x1="0" y1="-27" x2="0" y2="-9" stroke="${col}" stroke-width="5" stroke-linecap="round"/>
     <line x1="0" y1="-9" x2="-5" y2="2" stroke="${col}" stroke-width="4" stroke-linecap="round"/><line x1="0" y1="-9" x2="5" y2="2" stroke="${col}" stroke-width="4" stroke-linecap="round"/>
     <line x1="0" y1="-22" x2="${-dir*14}" y2="-24" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>
     <text x="0" y="-15" font-size="7" fill="#fff" text-anchor="middle" font-weight="900">${sym}</text></g>`}).join('');
-  show(`<div class="hud"><b>③ 줄다리기</b><span id="pt">1/3 라운드 · 팽팽!</span></div>
+  show(`<div class="hud"><b>③ 줄다리기</b><span id="pt">1/4 라운드 · 팽팽!</span></div>
   <div class="scene"><svg viewBox="0 0 360 210">
    <defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31204d"/><stop offset="1" stop-color="#e06a6a"/></linearGradient></defs>
    <rect width="360" height="210" fill="url(#sk3)"/>
@@ -657,7 +663,7 @@ function g3(){Music.set('drive');
   <button class="tug" id="tugb">당겨!</button>
   <div class="qbox" id="qb"></div>`,false);
   const act=$('#act');
-  const say=m=>{const e=$('#pt');if(e)e.textContent=(st.round+1)+'/3 라운드 · '+m};
+  const say=m=>{const e=$('#pt');if(e)e.textContent=(st.round+1)+'/4 라운드 · '+m};
   const nextQ=()=>{st.q=qGen();$('#qb').innerHTML=qHtml(st.q,'g3ans')};
   window.g3ans=i=>{
     if(st.over)return;
@@ -677,8 +683,8 @@ function g3(){Music.set('drive');
     act.setAttribute('transform',`translate(${-st.p*40},0)`);
     $('#pb').style.width=(50+st.p*50)+'%';
     if(st.p>=1&&!st.over&&st.lock<=0){
-      if(st.round<2){st.round++;st.p=0;st.t=0;st.lock=1.2;sfx('win');say('🎉 라운드 승리! 상대가 더 세졌다');}
-      else{st.over=true;S.done=3;passScreen('겨우 승리했군.','상대팀이 절벽 아래로 떨어졌다! 3라운드를 모두 이겼다. "그러나 다음부터는 만만치 않을 걸세. 긴장하게."',g4Intro);return}
+      if(st.round<3){st.round++;st.p=0;st.t=0;st.lock=1.2;sfx('win');say('🎉 라운드 승리! 상대가 더 세졌다');}
+      else{st.over=true;S.done=3;passScreen('겨우 승리했군.','상대팀이 절벽 아래로 떨어졌다! 4라운드를 모두 이겼다. "그러나 다음부터는 만만치 않을 걸세. 긴장하게."',g4Intro);return}
     }
     if(st.p<=-1&&!st.over){st.over=true;failScreen('탈락! 다시 한번 집중','끌려가서 절벽 아래로… "처음엔 그냥 버텨, 버티다 보면 기회가 생길 거야!"',g3Intro,'정답을 연달아 맞히는 것이 핵심!');return}
     S.raf=requestAnimationFrame(loop);
@@ -797,7 +803,7 @@ function g4(){Music.set('marble');
   window.g4next=()=>{
     st.r++;
     if(st.r>=T){
-      if(st.got>=GOAL){S.done=4;passScreen('통과! 구슬치기 달인!','구슬 '+st.got+'개를 땄다! "이제껏 운이었는가? 실력이었는가?"',g5Intro)}
+      if(st.got>=GOAL){S.done=4;passScreen('통과! 구슬치기 달인!','구슬 '+st.got+'개를 땄다! "이제껏 운이었는가? 실력이었는가?"',gJIntro)}
       else failScreen('탈락! 깐부 도와줘요.','구슬이 '+st.got+'개… 목표인 '+GOAL+'개에 모자란다.',g4Intro,'정답을 맞혀야 3번 튕길 수 있어요. 힘 조절이 중요!');
     }else ask();
   };
@@ -819,20 +825,96 @@ const B5=[
   {fig:()=>numFig('84','소인수분해'),q:'84를 소인수분해하면?',ok:'2²×3×7',no:'2×3×14'},
   {fig:()=>numFig('2²×3','약수의 개수는?'),q:'2²×3의 약수의 개수는?',ok:'6',no:'5'}
 ];
+function gJIntro(){
+  window.__go=gJ;
+  show(`<div class="big">🦶</div><h2 style="text-align:center">다섯 번째 게임<br>제기차기</h2>
+  <div class="story">징검다리를 건너기 전, 마지막 워밍업! 제기를 땅에 떨어뜨리지 않고 차 올려라.</div>
+  <ul style="font-size:14px;padding-left:18px">
+   <li>제기가 떨어져 <b>초록 띠 안</b>에 들어왔을 때 <b>차기! 버튼(화면 탭)</b>을 누르면 차 올립니다.</li>
+   <li>너무 일찍 누르면 <b>헛발질</b>(잠깐 못 참), 놓쳐서 땅에 떨어지면 <b>목숨 1개</b>를 잃어요. (목숨 3개)</li>
+   <li>제기를 <b>4번 찰 때마다 문제</b>가 나옵니다. 오답이면 목숨 1개를 잃어요.</li>
+   <li><b>20번</b> 차면 통과! (문제 5개)</li></ul>
+  <button class="btn wide" onclick="__go()">게임 시작</button>`);
+}
+function gJ(){Music.set('drive');
+  const KT=20,EVERY=4,GRAV=420;
+  const st={k:0,lives:3,y:60,vy:0,x:160,cool:0,over:false,q:null,msgT:0};
+  const hud=()=>`<div class="hud"><b>⑤ 제기차기 ${st.k}/${KT}</b><span class="hearts">${'❤️'.repeat(st.lives)}${'🖤'.repeat(3-st.lives)}</span></div>`;
+  const lose=why=>{
+    st.lives--;sfx('crack');
+    if(st.lives<=0){st.over=true;failScreen('탈락! 제기가 떨어졌다.','"아이고, 제기가 또르르…" 끝까지 집중!',gJIntro,why||'제기가 초록 띠에 내려올 때 눌러요!');return true}
+    return false;
+  };
+  const ask=()=>{
+    st.q=qGen();
+    show(`${hud()}<div class="story">제기를 ${st.k}번 찼다! 숨을 고르며 문제 하나!<br><span class="small">오답이면 목숨 1개를 잃어요.</span></div>${qHtml(st.q,'gJans')}`);
+    startTimer(30,()=>{if(!lose('시간이 끝났어요!'))ask()});
+  };
+  window.gJans=i=>{
+    stopTimer();
+    if(i===st.q.ok){sfx('ok');scene()}
+    else{sfx('bad');if(!lose('오답!'))ask()}
+  };
+  function scene(){
+    st.y=60;st.vy=0;st.cool=0;st.x=160;st.msgT=0;
+    show(`${hud()}
+    <div class="scene" style="background:#16201e"><svg id="jv" viewBox="0 0 320 300" style="width:100%;display:block;touch-action:manipulation">
+     <rect width="320" height="300" fill="#16201e"/>
+     <rect x="0" y="262" width="320" height="38" fill="#3a2f1d"/>
+     <rect x="70" y="150" width="180" height="108" rx="10" fill="rgba(19,181,168,.18)" stroke="#13b5a8" stroke-dasharray="6 5"/>
+     <text x="160" y="168" text-anchor="middle" fill="#7fe6dc" font-size="12">초록 띠 안에서 차기!</text>
+     ${avatar(160,266,1.15,1)}
+     <g id="jg"><circle r="10" fill="#ffd36b" stroke="#c9961a" stroke-width="2"/><path d="M0,-10 L-6,-24 M0,-10 L0,-27 M0,-10 L6,-24" stroke="#ff4d8f" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+     <text id="jm" x="160" y="120" text-anchor="middle" fill="#fff" font-size="20" font-weight="900"></text></svg></div>
+    <button class="tug" id="jk">🦶 차기!</button>`);
+    let last=performance.now();
+    const msg=t=>{const e=$('#jm');if(e){e.textContent=t;st.msgT=performance.now()+700}};
+    const draw=()=>{
+      const g=$('#jg');if(g)g.setAttribute('transform',`translate(${st.x.toFixed(1)},${st.y.toFixed(1)}) rotate(${(st.y*2.5)%360})`);
+      const e=$('#jm');if(e&&st.msgT&&performance.now()>st.msgT){e.textContent='';st.msgT=0}
+    };
+    const tick=now=>{
+      const dt=Math.min(.05,(now-last)/1000);last=now;
+      if(st.cool>0)st.cool-=dt;
+      st.vy+=(GRAV+st.k*8)*dt;st.y+=st.vy*dt;
+      if(st.y>=258&&st.vy>0){
+        if(lose('제기가 땅에 떨어졌어요! 초록 띠 안에서 눌러요.'))return;
+        msg('앗, 떨어졌다!');st.y=60;st.vy=0;
+      }
+      draw();S.raf=requestAnimationFrame(tick);
+    };
+    const kick=e=>{
+      if(e&&e.preventDefault)e.preventDefault();
+      if(st.over||st.cool>0)return;
+      if(st.vy>0&&st.y>=150&&st.y<=262){
+        st.k++;st.vy=-(310+Math.min(st.k,14)*2);st.x=160+rand(-18,18);sfx('ok');
+        msg(['좋아!','굿!','나이스!','멋져요!'][st.k%4]);
+        const h=document.querySelector('.hud b');if(h)h.textContent='⑤ 제기차기 '+st.k+'/'+KT;
+        if(st.k>=KT){st.over=true;S.done=5;cancelAnimationFrame(S.raf);setT(()=>passScreen('제기차기 성공!','제기를 '+KT+'번이나 찼다! "우와, 발재간이 대단한데?"',g5Intro),500);return}
+        if(st.k%EVERY===0){st.over=true;cancelAnimationFrame(S.raf);setT(()=>{st.over=false;ask()},600)}
+      }else if(st.vy>0){st.cool=.35;msg('헛발질!');sfx('bad')}
+    };
+    $('#jk').addEventListener('pointerdown',kick);$('#jv').addEventListener('pointerdown',kick);
+    S.raf=requestAnimationFrame(tick);
+  }
+  scene();
+}
+
 function g5Intro(){
   window.__go=g5;
-  show(`<div class="big">🪟</div><h2 style="text-align:center">다섯 번째 게임<br>징검다리</h2>
+  show(`<div class="big">🪟</div><h2 style="text-align:center">여섯 번째 게임<br>징검다리</h2>
   <div class="story">깊은 낭떠러지 위로 유리 징검다리가 놓여 있다. 한 줄에 유리 두 장, 하나는 강화 유리, 하나는 약한 유리!</div>
   <ul style="font-size:14px;padding-left:18px">
    <li>제한 시간(22초) 안에 문제를 풀고 <b>정답이 적힌 유리</b>를 밟으세요. 오답 유리는 깨집니다!</li>
    <li>밟은 뒤에는 흔들리는 다리 위에서 <b>중심이 초록 구간에 올 때 점프!</b> 단계가 올라갈수록 구간은 좁아지고 빨라집니다.</li>
    <li>🔦 <b>손전등 2개</b>: 안전한 유리를 비춰 줍니다. 어느 칸에 쓸지 잘 정하세요!</li>
-   <li>목숨은 <b>4개</b>. 다리는 모두 <b>8칸</b>입니다.</li></ul>
+   <li>목숨은 <b>${4+((S.coin||0)>=3?1:0)}개</b>. 다리는 모두 <b>${B5.length}칸</b>입니다.</li>
+   <li>🪙 행운 코인 <b>${S.coin||0}개</b> → 🔦 손전등 <b>+${Math.min(S.coin||0,5)}</b>${(S.coin||0)>=3?', ❤️ 목숨 +1':''} (코인 3개 이상이면 목숨 +1)</li></ul>
   <button class="btn wide" onclick="__go()">게임 시작</button>`);
 }
 function g5(){Music.set('bridge');
-  const N=B5.length,LV=4;
-  const st={i:0,lives:LV,lamp:2,sides:B5.map(()=>Math.random()<.5?0:1),lock:false,hint:false};
+  const N=B5.length,LV=4+((S.coin||0)>=3?1:0);
+  const st={i:0,lives:LV,lamp:2+Math.min(S.coin||0,5),sides:B5.map(()=>Math.random()<.5?0:1),lock:false,hint:false};
   const H=N*40+100,ry=r=>H-45-(r+1)*40;
   const bridge=(fall,bk)=>{
     let s='';
@@ -849,7 +931,7 @@ function g5(){Music.set('bridge');
     return `<svg viewBox="0 0 360 ${H}" style="background:linear-gradient(#10101c,#2b0f2d)"><rect x="60" y="${H-45}" width="240" height="45" fill="#3a3040"/><rect x="60" y="-1" width="240" height="38" fill="#3a3040"/>
       <text x="180" y="25" fill="#ffd36b" font-size="12" text-anchor="middle" font-weight="700">GOAL</text>${s}<g class="${fall?'fallAv':'bob'}">${avatar(ax,ay,1.2)}</g></svg>`;
   };
-  const hud=()=>`<div class="hud"><b>⑤ 징검다리 ${Math.min(st.i+1,N)}/${N}칸</b><span class="hearts">${'❤️'.repeat(st.lives)}${'🖤'.repeat(LV-st.lives)} 🔦${st.lamp}</span></div>`;
+  const hud=()=>`<div class="hud"><b>⑥ 징검다리 ${Math.min(st.i+1,N)}/${N}칸</b><span class="hearts">${'❤️'.repeat(st.lives)}${'🖤'.repeat(LV-st.lives)} 🔦${st.lamp}</span></div>`;
   const sc=(f,bk)=>`<div class="scene" style="max-width:300px;margin:8px auto 0">${bridge(f,bk)}</div>`;
   const render=()=>{
     const b=B5[st.i];st.lock=false;st.hint=false;
@@ -875,19 +957,19 @@ function g5(){Music.set('bridge');
   window.g5go=c=>{if(st.lock)return;st.lock=true;stopTimer();if(c===st.sides[st.i])jump();else fall(c)};
   window.g5re=()=>render();
   const jump=()=>{
-    const w=Math.max(.16,.38-st.i*.03),zc=.2+Math.random()*.6,sp=1.4+st.i*.18;
+    const w=Math.max(.26,.44-st.i*.02),zc=.22+Math.random()*.56,sp=1.1+Math.min(st.i,8)*.07;
     show(`${hud()}<div class="story">강화 유리를 밟았다! 다리가 흔들린다. <b>흰 막대가 초록 구간에 들어올 때</b> 점프!</div>
       <div class="meter"><div class="zone" style="left:${(zc-w/2)*100}%;width:${w*100}%"></div><div class="cur" id="cu"></div></div>
       <button class="tug" id="jb">점프! 🦘</button>${sc(false)}`);
     const t0=performance.now();let done=false;
-    const pos=()=>.5+.5*Math.sin((performance.now()-t0)/1000*sp*2.2);
-    const frame=()=>{const e=$('#cu');if(e)e.style.left=(pos()*100-1)+'%';S.raf=requestAnimationFrame(frame)};
+    const posAt=ms=>.5+.5*Math.sin((ms-t0)/1000*sp*2.2),pos=()=>posAt(performance.now());
+    const frame=()=>{const e=$('#cu');if(e)e.style.left=(pos()*100)+'%';e.style.transform='translateX(-50%)';S.raf=requestAnimationFrame(frame)};
     S.raf=requestAnimationFrame(frame);
     $('#jb').addEventListener('pointerdown',e=>{
-      e.preventDefault();if(done)return;done=true;const p=pos();cancelAnimationFrame(S.raf);
-      if(Math.abs(p-zc)<=w/2){
+      e.preventDefault();if(done)return;done=true;const nw=performance.now(),p=pos(),pl=posAt(nw-130);cancelAnimationFrame(S.raf);
+      if(Math.abs(p-zc)<=w/2||Math.abs(pl-zc)<=w/2){
         sfx('ok');$('#jb').textContent='✅ 착지 성공!';st.i++;
-        if(st.i>=N){S.done=5;setT(()=>{show(`${hud()}${sc(false)}<div class="story">모든 유리를 건넜다!</div>`);setT(()=>passScreen('통과!','"대박, 역시 수학을 열심히 공부하니 1/'+Math.pow(2,N)+'의 확률을 뚫고 통과하는군!"',g6Intro),900)},500);return}
+        if(st.i>=N){S.done=6;setT(()=>{show(`${hud()}${sc(false)}<div class="story">모든 유리를 건넜다!</div>`);setT(()=>passScreen('통과!','"대박, 역시 수학을 열심히 공부하니 1/'+Math.pow(2,N)+'의 확률을 뚫고 통과하는군!"',g6Intro),900)},500);return}
         setT(render,600);
       }else{
         sfx('crack');st.lives--;$('#jb').textContent='💥 미끄러졌다!';
@@ -917,13 +999,14 @@ function gcdFig(step){
 }
 function g6Intro(){
   window.__go=g6;
-  show(`<div class="big">🦑</div><h2 style="text-align:center">마지막 여섯 번째 게임<br>최후의 대결</h2>
+  show(`<div class="big">🦑</div><h2 style="text-align:center">마지막 일곱 번째 게임<br>최후의 대결</h2>
   <div class="story">드디어 마지막이다. 눈앞에 √ 가면의 <b>수학 마왕</b>이 나타났다. 72와 120의 소인수분해·최대공약수·최소공배수로 마왕을 쓰러뜨려라!</div>
   <ul style="font-size:14px;padding-left:18px">
    <li>마왕의 <b>공격 게이지</b>가 계속 줄어듭니다. 0이 되면 반격을 받아요!</li>
    <li>정답이면 공격! <b>연속 2번 정답마다 🛡방어막</b> 1개(최대 2개)를 얻고, <b>3콤보 이상이면 ⚡크리티컬</b>(피해 2배)!</li>
    <li>오답이면 반격! 방어막이 먼저 막아 주고, 없으면 하트(4개)가 깎입니다. 콤보도 끊겨요.</li>
-   <li>마왕 체력이 절반 이하가 되면 <b>분노 모드</b>: 게이지가 더 빨리 줄어요!</li></ul>
+   <li>마왕 체력이 절반 이하가 되면 <b>분노 모드</b>: 게이지가 더 빨리 줄어요!</li>
+   <li>🪙 행운 코인 <b>${S.coin||0}개</b> → 시작 🛡 방어막 <b>${Math.min(2,Math.floor((S.coin||0)/2))}</b>개 (코인 2개마다 1개)</li></ul>
   <button class="btn wide" onclick="__go()">대결 시작</button>`);
 }
 function g6(){Music.set('boss');
@@ -939,7 +1022,7 @@ function g6(){Music.set('boss');
   {q:'72와 120의 공배수 중 1000 이하인 수는 모두 몇 개인가?',ans:2,hint:'최소공배수 360의 배수: 360, 720, (1080은 초과)',fig:`${numFig('360의 배수','1000 이하')}`}
 ];
   const N=STEPS.length;
-  const st={i:0,hp:N,me:4,shield:0,combo:0,wrong:0,g:0,gmax:30};
+  const st={i:0,hp:N,me:4,shield:Math.min(2,Math.floor((S.coin||0)/2)),combo:0,wrong:0,g:0,gmax:30};
   const bossG=hit=>`<g transform="translate(278,150)"><g class="${hit?'bossHit':''}">
     <path d="M-34,0 L-26,-60 Q0,-80 26,-60 L34,0Z" fill="#1c1c2e" stroke="#444" stroke-width="2"/>
     <circle cx="0" cy="-72" r="20" fill="#e8e8f0"/><text x="0" y="-62" text-anchor="middle" font-size="26" font-weight="900" fill="#ed1b76">√</text>
@@ -948,7 +1031,7 @@ function g6(){Music.set('boss');
   const setErr=m=>{const e=$('#err');if(e)e.textContent=m};
   const render=(k,keep,msg)=>{
     const s=STEPS[st.i];st.gmax=st.hp>N/2?30:20;st.g=st.gmax;
-    show(`<div class="hud"><b>⑥ 최후의 대결 ${st.i+1}/${N}</b><span class="hearts">${'❤️'.repeat(st.me)}${'🖤'.repeat(4-st.me)} ${'🛡'.repeat(st.shield)}</span></div>
+    show(`<div class="hud"><b>⑦ 최후의 대결 ${st.i+1}/${N}</b><span class="hearts">${'❤️'.repeat(st.me)}${'🖤'.repeat(4-st.me)} ${'🛡'.repeat(st.shield)}</span></div>
     <div class="scene"><svg viewBox="0 0 360 170"><rect width="360" height="170" fill="#16101f"/>
      <circle cx="180" cy="175" r="150" fill="none" stroke="#2f2442" stroke-width="3"/>
      <polygon points="60,22 75,31 75,49 60,58 45,49 45,31" fill="none" stroke="#4b2d5f" stroke-width="4"/><polygon points="180,20 186,36 203,37 190,47 195,63 180,54 165,63 170,47 157,37 174,36" fill="none" stroke="#4b2d5f" stroke-width="4"/><polygon points="313,20 331,37 313,54 295,37" fill="none" stroke="#4b2d5f" stroke-width="4"/>
@@ -981,7 +1064,7 @@ function g6(){Music.set('boss');
       const crit=st.combo>=2;st.combo++;if(st.combo%2===0&&st.shield<2)st.shield++;
       st.hp-=crit?2:1;st.i++;st.wrong=0;sfx(crit?'win':'hit');
       if(st.hp<=0||st.i>=N){
-        S.done=6;S.t1=new Date();
+        S.done=7;S.t1=new Date();
         show(`<div class="scene"><svg viewBox="0 0 360 120"><rect width="360" height="120" fill="#16101f"/>${avatar(180,100,2.2,1)}<text x="180" y="30" text-anchor="middle" fill="#ffd36b" font-size="20" font-weight="900">마왕 격파!</text></svg></div>`,false);
         setT(end,1200);return;
       }
@@ -1012,8 +1095,8 @@ function end(){Music.set('win');
   </div>
   <div class="story">"살아 돌아온 걸 축하하네! 끈질기게 살아남은 당신을 위해 만찬을 준비했지. 다만 눈으로 즐기게!" 🍱</div>
   <p class="small">이 화면을 캡처해서 선생님께 보여주세요. 통과 시각으로 4·5·6번째 통과자를 확인합니다. 오늘의 소감도 선생님께 한마디 전해 주세요!</p>
-  <button class="btn ghost wide" onclick="S.done=0;S.fails=0;intro()">처음부터 다시 하기</button>`);
-  S.done=6;setProg();
+  <button class="btn ghost wide" onclick="S.done=0;S.fails=0;S.coin=0;S.fpass=0;intro()">처음부터 다시 하기</button>`);
+  S.done=7;setProg();
 }
 
 intro();
